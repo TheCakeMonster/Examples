@@ -40,8 +40,10 @@ namespace DeadlockingCSLADemo.ConsoleUI
 		/// <param name="principal">The principal that is being assigned to the user</param>
 		public override void SetUser(IPrincipal principal)
 		{
+#if !DEBUG
 			throw new NotImplementedException("TestApplicationContextManager should not be used for real systems!");
-		}
+#endif
+        }
 
-	}
+    }
 }
