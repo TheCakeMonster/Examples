@@ -1,6 +1,8 @@
-﻿using Csla.Configuration;
+﻿using Csla.Blazor.Authentication;
+using Csla.Configuration;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.ResponseCompression;
@@ -68,11 +70,13 @@ namespace VehicleTracker.Server
 			// Enable access to the HTTP Context to pick up authorisation information
 			services.AddHttpContextAccessor();
 
-			// Add CSLA as an available service
-			services.AddCsla(options => options
-				.DataPortal()
-				.AddServerSideDataPortal()
-				.UseLocalProxy());
+            // Add CSLA as an available service
+            services.AddSingleton<AuthenticationStateProvider, CslaAuthenticationStateProvider>();
+            services.AddCsla(options => options
+				.DataPortal(dp => dp
+					.AddServerSideDataPortal()
+					.UseLocalProxy()
+				));
 			// TODO: services.AddTransient<Csla.Data.ConnectionManager<System.Data.SqlClient.SqlConnection>>();
 
 		}

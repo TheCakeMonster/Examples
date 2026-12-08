@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Security.Claims;
 using System.Security.Principal;
 using System.Threading.Tasks;
-using Csla.Blazor.Client.Authentication;
+using Csla.Blazor.Authentication;
 using Csla.Configuration;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
@@ -28,12 +28,14 @@ namespace VehicleTracker.WASM
             // builder.Services.AddAuthorizationCore();
             builder.Services.AddOptions();
             builder.Services.AddSingleton<AuthenticationStateProvider, CslaAuthenticationStateProvider>();
-            builder.Services.AddSingleton<CslaUserService>();
             builder.Services.AddCsla(c => c
-                .WithBlazorWebAssembly()
-                .DataPortal()
-                .UseHttpProxy(opts => 
-                    opts.DataPortalUrl = $"{builder.HostEnvironment.BaseAddress }api/dataportaltext/")
+                .AddBlazorWebAssembly()
+                .DataPortal(dp => dp
+                    .AddServerSideDataPortal()
+                    .UseHttpProxy(opts => 
+                        opts.DataPortalUrl = $"{builder.HostEnvironment.BaseAddress }api/dataportaltext/"
+                    )
+                )
             );
 
             builder.Services.AddViewModels();
