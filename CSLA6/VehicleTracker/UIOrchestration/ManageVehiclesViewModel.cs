@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Dynamic;
 using System.Text;
 using System.Threading.Tasks;
@@ -117,11 +118,22 @@ namespace VehicleTracker.UIOrchestration
 			ChangeView(AvailableViews.List);
 		}
 
-		#endregion
+		public async Task InvalidSubmitAsync()
+		{
+			var valid = Model.IsValid;
 
-		#region Navigation
+			if (!valid)
+			{
+				var failures = Model.BrokenRulesCollection;
+				Debugger.Break();
+			}
+		}
 
-		public void CancelList()
+        #endregion
+
+        #region Navigation
+
+        public void CancelList()
 		{
 			_navigator.NavigateTo(Routes.Home);
 		}

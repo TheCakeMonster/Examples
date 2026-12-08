@@ -1,7 +1,7 @@
 ﻿<h3>Edit Vehicle</h3>
 
 <div>
-	<EditForm Model="ViewModel.Model" OnValidSubmit="ViewModel.AcceptModelEditAsync" autocomplete="off">
+	<EditForm Model="ViewModel.Model" OnValidSubmit="ViewModel.AcceptModelEditAsync" OnInvalidSubmit="ViewModel.InvalidSubmitAsync" autocomplete="off">
 		<CslaValidator />
 		<div>
 			<div class="form-field">
