@@ -12,7 +12,7 @@ using VehicleTracker.Objects.DataAccess;
 namespace VehicleTracker.Objects
 {
 	[Serializable]
-	public class VehicleList : ReadOnlyListBase<VehicleList, VehicleInfo>
+	public partial class VehicleList : ReadOnlyListBase<VehicleList, VehicleInfo>
 	{
 
 		#region Instantiation
@@ -27,7 +27,8 @@ namespace VehicleTracker.Objects
 		#region Authorisation 
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		public static void AddObjectAuthorizationRules()
+        [ObjectAuthorizationRules]
+        public static void AddObjectAuthorizationRules()
 		{
 			// TODO: Work out fake authentication to get authorisation to work
 			//// Define authorisation rules

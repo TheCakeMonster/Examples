@@ -8,7 +8,7 @@ using VehicleTracker.Objects.DataAccess;
 namespace VehicleTracker.Objects
 {
 	[Serializable]
-	public class VehicleInfo : ReadOnlyBase<VehicleInfo>
+	public partial class VehicleInfo : ReadOnlyBase<VehicleInfo>
 	{
 
 		private static readonly PropertyInfo<int> _vehicleIdProperty = RegisterProperty<int>(nameof(VehicleId));

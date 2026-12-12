@@ -13,7 +13,7 @@ namespace VehicleTracker.Objects
 {
 
 	[Serializable]
-	public class Vehicle : BusinessBase<Vehicle>
+	public partial class Vehicle : BusinessBase<Vehicle>
 	{
 
 		private static readonly PropertyInfo<int> _vehicleIdProperty = RegisterProperty<int>(nameof(VehicleId));
@@ -104,7 +104,8 @@ namespace VehicleTracker.Objects
 		#region Authorisation 
 
 		[EditorBrowsable(EditorBrowsableState.Never)]
-		public static void AddObjectAuthorizationRules()
+        [ObjectAuthorizationRules]
+        public static void AddObjectAuthorizationRules()
 		{
 			// TODO: Work out fake authentication to get authorisation to work
 			//// Define authorisation rules
