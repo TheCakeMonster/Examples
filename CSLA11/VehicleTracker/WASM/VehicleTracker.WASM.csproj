@@ -1,22 +1,22 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
-  <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Csla.Blazor" Version="11.0.0-beta.1" />
-    <PackageReference Include="Csla.Blazor.WebAssembly" Version="11.0.0-beta.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.1" />
-    <!--<PackageReference Include="DotNotStandard.Validation" Version="0.9.0" />-->
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Csla.Blazor" Version="11.0.0-beta.1" />
+		<PackageReference Include="Csla.Blazor.WebAssembly" Version="11.0.0-beta.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.1" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.Extensions.Localization" Version="11.0.1" />
+		<!--<PackageReference Include="DotNotStandard.Validation" Version="0.9.0" />-->
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Objects\VehicleTracker.Objects.csproj" />
-    <ProjectReference Include="..\UIOrchestration\VehicleTracker.UIOrchestration.csproj" />
-  </ItemGroup>
-  
+	<ItemGroup>
+		<ProjectReference Include="..\Objects\VehicleTracker.Objects.csproj" />
+		<ProjectReference Include="..\UIOrchestration\VehicleTracker.UIOrchestration.csproj" />
+	</ItemGroup>
+
 </Project>
 
