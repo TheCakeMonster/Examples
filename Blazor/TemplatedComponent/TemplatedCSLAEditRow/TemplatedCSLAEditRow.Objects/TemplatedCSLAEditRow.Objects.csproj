@@ -5,7 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Csla" Version="5.5.4" />
+    <PackageReference Include="Csla" Version="7.0.7" />
   </ItemGroup>
 
 </Project>
